@@ -1,0 +1,33 @@
+.auth-card {
+  width: 380px;
+  background-color: #2b2b2b;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0px 0px 40px rgba(0, 0, 0, 0.4);
+}
+
+.tabs {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 10px 0;
+  background: none;
+  border: none;
+  color: #bdbdbd;
+  cursor: pointer;
+  font-size: 16px;
+  border-bottom: 2px solid transparent;
+}
+
+.tabs button.active {
+  color: white;
+  border-bottom: 2px solid #0078ff;
+}
+
+.content {
+  margin-top: 10px;
+}
