@@ -1,19 +1,27 @@
+
 import { useState } from "react";
-import { login } from "../api/auth";
+import { useNavigate } from "react-router-dom";
+import { useServices } from "../hooks/useServices";
 import "../styles/login.css";
 
-export const LoginPage = ({ onSwitch }: { onSwitch: () => void }) => {
+export const LoginPage = () =>  {
+  const { authService } = useServices();
   const [usernameOrEmail, setUsernameOrEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const navigate = useNavigate();
+
 
   async function handleLogin() {
     setError("");
+    
     try {
-      const res = await login({ usernameOrEmail, password });
+      const res = await authService.login(usernameOrEmail, password );
       localStorage.setItem("token", res.token);
       localStorage.setItem("user", JSON.stringify(res.user));
-      alert("Login uspešan");
+      navigate("/");
+
+      //alert("Login uspešan");
     } catch (err: any) {
       setError(err.response?.data?.message || "Greška pri loginu");
     }
@@ -26,7 +34,7 @@ export const LoginPage = ({ onSwitch }: { onSwitch: () => void }) => {
 
         <div className="auth-tabs">
           <button className="active">Login</button>
-          <button onClick={onSwitch}>Register</button>
+          <button onClick={() => navigate("/register")}>Register</button>
         </div>
 
         <input

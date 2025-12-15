@@ -1,50 +1,46 @@
-//import { useState } from 'react'
-//import reactLogo from './assets/react.svg'
-//import viteLogo from '/electron-vite.animate.svg'
-//import AuthPage from "./pages/AuthPage";
-import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LoginPage } from "./pages/LoginPage";
 import { RegisterPage } from "./pages/RegisterPage";
+import { DashboardPage } from "./pages/DashboardPage";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 
-function App() {
-  const [page, setPage] = useState<"login" | "register">("login");
 
-  return page === "login" ? (
-    <LoginPage onSwitch={() => setPage("register")} />
-  ) : (
-    <RegisterPage onSwitch={() => setPage("login")} />
-  );
+
+function AdminPage() {
+  return <h2>Admin panel</h2>;
 }
 
-export default App;
+function Unauthorized() {
+  return <h2>Nemate prava pristupa</h2>;
+}
 
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
 
-// function App() {
-//   const [count, setCount] = useState(0)
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
 
-//   return (
-//     <>
-//       <div>
-//         <a href="https://electron-vite.github.io" target="_blank">
-//           <img src={viteLogo} className="logo" alt="Vite logo" />
-//         </a>
-//         <a href="https://react.dev" target="_blank">
-//           <img src={reactLogo} className="logo react" alt="React logo" />
-//         </a>
-//       </div>
-//       <h1>Vite + React</h1>
-//       <div className="card">
-//         <button onClick={() => setCount((count) => count + 1)}>
-//           count is {count}
-//         </button>
-//         <p>
-//           Edit <code>src/App.tsx</code> and save to test HMR
-//         </p>
-//       </div>
-//       <p className="read-the-docs">
-//         Click on the Vite and React logos to learn more
-//       </p>
-//     </>
-//   )
-// }
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute roles={["ADMIN"]}>
+              <AdminPage />
+            </ProtectedRoute>
+          }
+        />
 
+        <Route path="/unauthorized" element={<Unauthorized />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
