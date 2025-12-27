@@ -2,6 +2,8 @@ import "reflect-metadata";
 import { DataSource } from "typeorm";
 import { env } from "../config/env";
 import { Warehouse } from "../modules/storage/entities/Warehouse";
+import { Package } from "../modules/storage/entities/Package";
+import { PackageItem } from "../modules/storage/entities/PackageItem";
 
 export const AppDataSource = new DataSource({
   type: "mysql",
@@ -10,6 +12,6 @@ export const AppDataSource = new DataSource({
   username: env.dbUser,
   password: env.dbPass,
   database: env.dbName,
-  entities: [Warehouse],
+  entities: [Warehouse, Package, PackageItem],
   synchronize: true,
 });

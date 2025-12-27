@@ -12,4 +12,5 @@ export const env = {
   dbName: process.env.DB_NAME as string,
 
   gatewayUrl: process.env.GATEWAY_URL as string,
+  auditUrl: process.env.AUDIT_URL as string,
 };

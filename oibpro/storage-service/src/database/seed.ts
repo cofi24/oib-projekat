@@ -1,28 +1,51 @@
 import { AppDataSource } from "./data-source";
 import { Warehouse } from "../modules/storage/entities/Warehouse";
+import { Package, PackageStatus } from "../modules/storage/entities/Package";
+import { PackageItem } from "../modules/storage/entities/PackageItem";
+
 
 export async function seedStorage() {
-  const repo = AppDataSource.getRepository(Warehouse);
+  const warehouseRepo = AppDataSource.getRepository(Warehouse);
 
-  const count = await repo.count();
+  const count = await warehouseRepo.count();
   if (count > 0) {
     console.log("[seed] Warehouses already exist, skipping seed.");
     return;
   }
 
-  const w1 = repo.create({
+  // 1️⃣ skladista
+  const w1 = warehouseRepo.create({
     name: "Central Warehouse",
     location: "Paris",
     maxPackages: 100,
   });
 
-  const w2 = repo.create({
+  const w2 = warehouseRepo.create({
     name: "Outlet Warehouse",
     location: "Paris - Outlet",
     maxPackages: 50,
   });
 
-  await repo.save([w1, w2]);
+  await warehouseRepo.save([w1, w2]);
 
-  console.log("[seed] Seeded 2 warehouses.");
+  // 2️⃣ ambalaza
+  const pkgRepo = AppDataSource.getRepository(Package);
+
+  const central = await warehouseRepo.findOneByOrFail({
+    name: "Central Warehouse",
+  });
+
+  const pkg = pkgRepo.create({
+    status: PackageStatus.IN_WAREHOUSE,
+    warehouse: central,
+    items: [
+      { perfumeId: 101 },
+      { perfumeId: 102 },
+    ],
+  });
+
+  await pkgRepo.save(pkg);
+
+  console.log("[seed] Seeded warehouses and 1 package.");
 }
+
